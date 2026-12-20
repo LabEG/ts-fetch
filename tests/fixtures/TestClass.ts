@@ -1,6 +1,6 @@
 /* eslint-disable max-classes-per-file */
-import {jsonProperty} from "ts-serializable";
-import {BaseClass} from "./BaseClass.js";
+import { BaseClass } from "./BaseClass.js";
+import { jsonProperty } from "ts-serializable";
 
 export class TestSubclass extends BaseClass {
 

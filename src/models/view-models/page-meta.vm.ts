@@ -1,6 +1,4 @@
-
-import "reflect-metadata";
-import {jsonProperty, Serializable} from "ts-serializable";
+import { Serializable, jsonProperty } from "ts-serializable";
 
 export class PageMeta extends Serializable {
 

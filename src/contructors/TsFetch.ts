@@ -1,9 +1,9 @@
-/* eslint-disable class-methods-use-this */
 
-import {Serializable} from "ts-serializable";
-import {BackError} from "../models/errors/back.error.js";
-import {NetError} from "../models/errors/net.error.js";
-import {BodyInit} from "undici-types";
+
+import { BackError } from "../models/errors/back.error.js";
+import type { BodyInit } from "undici-types";
+import { NetError } from "../models/errors/net.error.js";
+import { Serializable } from "ts-serializable";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type PromiseResRej = (obj: any) => void;
@@ -40,20 +40,20 @@ export class TsFetch {
     public async send (options: TsRequestInit<void>): Promise<void>;
 
     // Primitive types
-    public async send<T extends (boolean | number | string)>(options: TsRequestInit<T>): Promise<T>;
+    public async send<T extends (boolean | number | string)> (options: TsRequestInit<T>): Promise<T>;
 
     // Arrays from primitive types
-    public async send<T extends (boolean | number | string)[]>(options: TsRequestInit<T>): Promise<T>;
+    public async send<T extends (boolean | number | string)[]> (options: TsRequestInit<T>): Promise<T>;
 
     // Serializable classes
-    public async send<T>(options: TsRequestInit<new () => T>): Promise<T>;
+    public async send<T> (options: TsRequestInit<new () => T>): Promise<T>;
 
     // Arrays from Serializable classes
-    public async send<T>(options: TsRequestInit<[new () => T]>): Promise<T[]>;
+    public async send<T> (options: TsRequestInit<[new () => T]>): Promise<T[]>;
 
     // eslint-disable-next-line max-lines-per-function, max-statements, complexity
-    public async send<T>(options: TsRequestInit<unknown>): Promise<T> {
-        const {url, body, returnType, ...otherInits} = options;
+    public async send<T> (options: TsRequestInit<unknown>): Promise<T> {
+        const { url, body, returnType, ...otherInits } = options;
         const input = url;
 
         /**
@@ -151,16 +151,16 @@ export class TsFetch {
                 typeof returnType[0] === "function" &&
                 (returnType[0] as new () => Serializable).prototype instanceof Serializable
             ) {
-                const constructor = returnType[0] as new () => Serializable;
-                data = (data as object[]).map((model: object) => new constructor().fromJSON(model));
+                const MODEL_CONSTRUCTOR = returnType[0] as new () => Serializable;
+                data = (data as object[]).map((model: object) => new MODEL_CONSTRUCTOR().fromJSON(model));
             }
         } else if (
             typeof returnType === "function" &&
             returnType.prototype instanceof Serializable &&
             responseText.startsWith("{")
         ) {
-            const constructor = returnType as new () => Serializable;
-            data = new constructor().fromJSON(JSON.parse(responseText) as object);
+            const MODEL_CONSTRUCTOR = returnType as new () => Serializable;
+            data = new MODEL_CONSTRUCTOR().fromJSON(JSON.parse(responseText) as object);
         } else if (typeof returnType === "object" && responseText.startsWith("{")) {
             data = JSON.parse(responseText) as object;
         } else if (typeof returnType === "string") {
@@ -194,7 +194,7 @@ export class TsFetch {
         if (isCacheableRequest && this.requestCache.has(cacheKey)) {
             this.requestCache.get(cacheKey)?.forEach((tuple: [PromiseResRej, PromiseResRej]) => {
                 try {
-                    tuple[0](data as T);
+                    tuple[0](data);
                 } catch (promiseError: unknown) {
                     // eslint-disable-next-line no-console
                     console.error(promiseError);
@@ -234,13 +234,14 @@ export class TsFetch {
         throw error;
     }
 
+    // eslint-disable-next-line @typescript-eslint/class-methods-use-this -- Subclasses can supply instance-specific headers.
     protected setHeaders (): Headers {
         const headers = new Headers();
         return headers;
     }
 
+    // eslint-disable-next-line @typescript-eslint/class-methods-use-this -- Subclasses can override backend error parsing.
     protected parseBackendError (response: Response, body: string): BackError {
-        // Override method, check on message property
         const backError = new BackError(`${response.status.toString()} - ${response.statusText}`);
         backError.body = body;
 

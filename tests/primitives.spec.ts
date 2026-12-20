@@ -1,11 +1,10 @@
 /* eslint-disable max-lines-per-function */
 
 
-import("reflect-metadata"); // Polyfill
-import {assert} from "chai";
-import {describe, it, before, after} from "node:test";
-import {tfetch} from "../src/index.js";
-import {default as sFastify} from "fastify";
+import { after, before, describe, it } from "node:test";
+import { assert } from "chai";
+import { default as sFastify } from "fastify";
+import { tfetch } from "../src/index.js";
 
 
 describe("ts-fetch can work with primitive values", () => {
@@ -37,8 +36,7 @@ describe("ts-fetch can work with primitive values", () => {
             .header("Content-Type", "application/json")
             .send([1, 2, 3]));
 
-        fastify.listen({port: 3000});
-        await fastify.ready();
+        await fastify.listen({ port: 3000 });
     });
 
     it("ts-fetch can send a simple request", async () => {

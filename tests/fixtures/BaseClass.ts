@@ -1,9 +1,8 @@
-import {Serializable} from "ts-serializable";
+import { Serializable, jsonObject } from "ts-serializable";
 
-export class BaseClass extends Serializable {
-
-    protected onWrongType (prop: string, message: string, jsonValue: unknown): void {
-        throw new Error(`${this.constructor.name}.fromJSON: json.${prop} ${message}: ${String(jsonValue)}`);
+@jsonObject({
+    onError (error) {
+        throw error;
     }
-
-}
+})
+export class BaseClass extends Serializable {}

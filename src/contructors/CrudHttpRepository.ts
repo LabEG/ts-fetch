@@ -1,9 +1,9 @@
 
-import type {Serializable} from "ts-serializable";
-import type {IGraphQuery} from "../models/view-models/graph-query.vm.js";
-import type {PageListQuery} from "../models/view-models/page-list-query.vm.js";
-import type {PagedList} from "../models/view-models/paged-list.vm.js";
-import {TsFetch} from "./TsFetch.js";
+import type { IGraphQuery } from "../models/view-models/graph-query.vm.js";
+import type { PageListQuery } from "../models/view-models/page-list-query.vm.js";
+import type { PagedList } from "../models/view-models/paged-list.vm.js";
+import type { Serializable } from "ts-serializable";
+import { TsFetch } from "./TsFetch.js";
 
 export abstract class CrudHttpRepository<T1 extends Serializable> extends TsFetch {
 
@@ -71,13 +71,13 @@ export abstract class CrudHttpRepository<T1 extends Serializable> extends TsFetc
         });
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars, class-methods-use-this
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/class-methods-use-this
     public async getGraphById (_id: number | string, ..._keys: (IGraphQuery | number | string)[]): Promise<T1> {
         await Promise.resolve();
         throw new Error("Method not implemented.");
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars, class-methods-use-this
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/class-methods-use-this
     public async getPaged (..._keys: (PageListQuery | number | string)[]): Promise<PagedList<T1>> {
         await Promise.resolve();
         throw new Error("Method not implemented.");
