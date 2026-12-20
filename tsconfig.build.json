@@ -8,7 +8,6 @@
         "noEmit": false
     },
     "include": [
-        "./node_modules/reflect-metadata/index.d.ts",
         "./src/**/*"
     ]
 }
