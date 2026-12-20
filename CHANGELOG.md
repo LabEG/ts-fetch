@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.8.15] - 2026-12-20
+
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
 ## [0.8.14] - 2026-10-03
 
 ### ⚙️ Miscellaneous Tasks
