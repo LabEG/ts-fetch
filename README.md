@@ -13,31 +13,10 @@ A small library for sending serialized data and receiving deserialized data with
 Install the ESM package and its peer dependency:
 
 ```bash
-npm install @labeg/tfetch ts-serializable@^6
+npm install @labeg/tfetch ts-serializable
 ```
 
 Import from `@labeg/tfetch`. Both `tfetch` and its alias `tf` are named exports. No `reflect-metadata` import is required. The model examples use `experimentalDecorators: true` in `tsconfig.json`.
-
-## Compatibility
-
-| Environment | Supported and checked in CI |
-| --- | --- |
-| Node.js | Current patches of 22.x, 24.x and 26.x, using native Fetch and matching `@types/node` |
-| TypeScript consumers | 5.9.x and 6.0.x, with either DOM or Node.js types |
-| `ts-serializable` | `^6.0.0`; CI checks 6.0.0 and the latest 6.x release |
-| Browsers | Chromium 161, Firefox 162 and WebKit 27.2 (Playwright 1.66.1) |
-
-The browser tests use the installed npm archive, not just DOM declarations. Browser deployments need native Fetch, `TextDecoder` and ESM. Timeouts require `AbortSignal.timeout()` and, when combined with a caller signal, `AbortSignal.any()`. Streaming uploads depend on browser and server support.
-
-To verify a checkout, run `npm ci` and `npm run check`. For the browser suite, run `npx playwright install --only-shell chromium firefox webkit` once, then `npm run test:browser`. The three browsers run sequentially. CI pairs TypeScript 5.9 with `ts-serializable` 6.0.0 and TypeScript 6.0 with the latest 6.x on each Node.js line. Both pairs also run in browsers on Node.js 26.
-
-## Migrating to 1.0
-
-1. **Imports and models.** Use the package root for new code. Historical `dist/` imports, including the spelling `dist/contructors/TsFetch.js`, remain available except for `dist/models/errors/net.error.js`. Upgrade `ts-serializable` to 6.x. Pass `returnType: User` or `[User]`; a generic argument alone cannot tell the runtime how to construct a model.
-2. **Response types.** Replace `0`, `true` and `""` with `Number`, `Boolean` and `String`. Replace `[0]`, `[true]` and `[""]` with `[Number]`, `[Boolean]` and `[String]`. The value forms remain deprecated aliases in 1.x. Numeric strings and mixed arrays no longer pass as numbers. Omit `returnType` for endpoints with no result, such as a `204` response.
-3. **Errors.** Replace `NetError` with `TsFetchError` from `@labeg/tfetch` to catch all client errors, or `HttpError` to catch only unsuccessful HTTP responses. Use `NetworkError` and `ResponseParseError` instead of checking for native `TypeError` and `SyntaxError`. The original error is available as `cause`. See [Error handling](#error-handling).
-4. **Concurrent requests.** GET (including the implicit default) and HEAD share in-flight work by method and final URL, not headers. The first caller controls cancellation. Use `deduplicate: false` for independent requests, or one client per user. Completed results are not cached.
-5. **Repositories.** Pass raw keys in placeholder order; do not pre-encode them. For `apiRoot = "/orgs/{org}/teams/{team}/users"`, `getById("a/b", 2, 3)` requests `/orgs/2/teams/3/users/a%2Fb`. Missing or extra keys reject with `RangeError` before sending. `getPaged()` and `getGraphById()` still require subclass implementations and otherwise reject with `Method not implemented.`
 
 ## Usage
 
@@ -47,15 +26,11 @@ To verify a checkout, run `npm ci` and `npm run check`. For the browser suite, r
 import { tfetch } from "@labeg/tfetch";
 
 // Example with primitive types
-const fetchNumber = async () => {
-    const result: number = await tfetch({
-        url: "https://example.com/number",
-        returnType: Number
-    });
-    console.log(result); // Logs the number fetched from the API
-};
-
-await fetchNumber();
+const result: number = await tfetch({
+    url: "https://example.com/number",
+    returnType: Number
+});
+console.log(result); // Logs the number fetched from the API
 ```
 
 ### Response types
