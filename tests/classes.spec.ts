@@ -9,6 +9,7 @@ import { tfetch } from "../src/index.js";
 // eslint-disable-next-line max-lines-per-function
 describe("ts-fetch can work with classes", () => {
     const fastify = sFastify();
+    let address: string;
 
     before(async () => {
         fastify.get("/class", (_req, reply) => reply
@@ -33,12 +34,12 @@ describe("ts-fetch can work with classes", () => {
             .header("Content-Type", "application/json")
             .send(JSON.stringify([new TestClass()])));
 
-        await fastify.listen({ port: 3001 });
+        address = await fastify.listen({ host: "127.0.0.1", port: 0 });
     });
 
     it("ts-fetch can deserialize class", async () => {
         const result: TestClass = await tfetch({
-            url: "http://localhost:3001/class",
+            url: `${address}/class`,
             returnType: TestClass
         });
 
@@ -49,7 +50,7 @@ describe("ts-fetch can work with classes", () => {
     it("ts-fetch propagates deserialization errors for invalid property types", async (context) => {
         await context.assert.rejects(
             tfetch({
-                url: "http://localhost:3001/class-error",
+                url: `${address}/class-error`,
                 returnType: TestClass
             }),
             (error: unknown) => error instanceof DeserializationError &&
@@ -61,7 +62,7 @@ describe("ts-fetch can work with classes", () => {
 
     it("ts-fetch can deserialize array", async () => {
         const result: TestClass[] = await tfetch({
-            url: "http://localhost:3001/array",
+            url: `${address}/array`,
             returnType: [TestClass]
         });
 

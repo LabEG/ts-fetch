@@ -8,6 +8,28 @@
     "main": "./dist/index.js",
     "type": "module",
     "typings": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./dist": "./dist/index.js",
+        "./dist/models": "./dist/models/index.js",
+        "./dist/*.js": "./dist/*.js",
+        "./dist/*.d.ts": "./dist/*.d.ts",
+        "./dist/*": "./dist/*.js",
+        "./package.json": "./package.json",
+        "./README.md": "./README.md",
+        "./LICENSE": "./LICENSE",
+        "./CHANGELOG.md": "./CHANGELOG.md"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "files": [
+        "dist",
+        "CHANGELOG.md"
+    ],
     "repository": {
         "type": "git",
         "url": " git@github.com:LabEG/ts-fetch.git"
@@ -21,18 +43,23 @@
         ]
     },
     "scripts": {
-        "lint": "eslint --fix ./src/ ./tests/",
+        "lint": "eslint ./src/ ./tests/",
+        "lint:fix": "eslint --fix ./src/ ./tests/",
+        "typecheck": "tsc --noEmit",
         "test": "node --import ./register-typescript.js --test --test-reporter=spec --test-reporter-destination=stdout \"tests/**/*.spec.ts\"",
+        "test:package": "npm run build && node ./test-package/check.js",
+        "test:browser": "npm run build && node ./test-package/check.js --browser",
         "test-watch": "node --watch --import ./register-typescript.js --test --test-reporter=spec --test-reporter-destination=stdout \"tests/**/*.spec.ts\"",
         "coverage": "node --import ./register-typescript.js --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/**/*.spec.ts\"",
         "build": "tsc --project tsconfig.build.json && node ./dist/index.js",
-        "prepublishOnly": "npm run lint && npm run build && npm run test",
+        "check": "npm run lint && npm run typecheck && npm test && npm run test:package",
+        "prepublishOnly": "npm run check",
         "upgrade": "ncu -u && rimraf node_modules package-lock.json && npm i",
         "release": "cliff-jumper --name 'ts-fetch' --package-path '.' --no-skip-changelog --no-skip-tag",
         "prepare": "husky"
     },
     "peerDependencies": {
-        "ts-serializable": ">=3.0.0"
+        "ts-serializable": "^6.0.0"
     },
     "devDependencies": {
         "@commitlint/cli": "^21.3.0",
@@ -46,6 +73,7 @@
         "husky": "^9.1.7",
         "lint-staged": "^17.7.1",
         "npm-check-updates": "^23.1.1",
+        "playwright": "1.66.1",
         "rimraf": "^6.1.5",
         "ts-serializable": "^6.0.0",
         "typescript": "^6.0.3"

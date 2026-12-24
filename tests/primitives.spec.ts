@@ -9,6 +9,7 @@ import { tfetch } from "../src/index.js";
 
 describe("ts-fetch can work with primitive values", () => {
     const fastify = sFastify();
+    let address: string;
 
     before(async () => {
         fastify.get("/void", (_req, reply) => reply
@@ -36,12 +37,12 @@ describe("ts-fetch can work with primitive values", () => {
             .header("Content-Type", "application/json")
             .send([1, 2, 3]));
 
-        await fastify.listen({ port: 3000 });
+        address = await fastify.listen({ host: "127.0.0.1", port: 0 });
     });
 
     it("ts-fetch can send a simple request", async () => {
         const result: unknown = await tfetch({
-            url: "http://localhost:3000/void"
+            url: `${address}/void`
         });
 
         assert.isUndefined(result, "Result must be undefined");
@@ -49,8 +50,8 @@ describe("ts-fetch can work with primitive values", () => {
 
     it("ts-fetch can parse number primitives", async () => {
         const result: number = await tfetch({
-            url: "http://localhost:3000/number",
-            returnType: 0
+            url: `${address}/number`,
+            returnType: Number
         });
 
         assert.isNumber(result, "Result must be a number");
@@ -59,8 +60,8 @@ describe("ts-fetch can work with primitive values", () => {
 
     it("ts-fetch can parse string primitives", async () => {
         const result: string = await tfetch({
-            url: "http://localhost:3000/string",
-            returnType: ""
+            url: `${address}/string`,
+            returnType: String
         });
 
         assert.isString(result, "Result must be a string");
@@ -69,8 +70,8 @@ describe("ts-fetch can work with primitive values", () => {
 
     it("ts-fetch can parse boolean primitives", async () => {
         const result: boolean = await tfetch({
-            url: "http://localhost:3000/boolean",
-            returnType: true
+            url: `${address}/boolean`,
+            returnType: Boolean
         });
 
         assert.isBoolean(result, "Result must be a boolean");
@@ -79,8 +80,8 @@ describe("ts-fetch can work with primitive values", () => {
 
     it("ts-fetch can parse array primitives", async () => {
         const result: number[] = await tfetch({
-            url: "http://localhost:3000/array",
-            returnType: [0]
+            url: `${address}/array`,
+            returnType: [Number]
         });
 
         assert.isArray(result, "Result must be a array");
