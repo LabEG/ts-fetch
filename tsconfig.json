@@ -20,5 +20,8 @@
     "include": [
         "./src/**/*",
         "./tests/**/*"
+    ],
+    "exclude": [
+        "./tests/test-package/consumer.ts"
     ]
 }
