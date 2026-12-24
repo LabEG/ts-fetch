@@ -76,7 +76,7 @@
         "playwright": "1.66.1",
         "rimraf": "^6.1.5",
         "ts-serializable": "^6.0.0",
-        "typescript": "^6.0.3"
+        "typescript": "^7.1.2"
     },
     "keywords": [
         "serialization",
