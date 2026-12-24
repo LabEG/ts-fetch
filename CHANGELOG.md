@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.0] - 2026-12-24
+
+### 🚀 Features
+
+- [**breaking**] Add configurable fetch clients and strict response decoding
+
+### 🐛 Bug Fixes
+
+- *(ci)* Restore package checks under tests/test-package
+
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
 ## [0.8.15] - 2026-12-20
 
 # Changelog
