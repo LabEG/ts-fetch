@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.2] - 2026-12-26
+
+### 🐛 Bug Fixes
+
+- *(ci)* Keep npm 10 prepare output out of package JSON
+
+### ⚙️ Miscellaneous Tasks
+
+- Align validation and coverage checks for tfetch
+
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
 ## [1.0.1] - 2026-12-24
 
 ### 📚 Documentation
