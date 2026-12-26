@@ -63,9 +63,9 @@ const runExamples = async (examples) => {
 };
 
 try {
-    const [archive] = JSON.parse(execFileSync(process.execPath, [npm, "pack", "--json", "--ignore-scripts", "--pack-destination", dir], {
-        encoding: "utf8"
-    }));
+    // Keep npm 10 from printing prepare output before the JSON even with --ignore-scripts.
+    const pack = [npm, "pack", "--ignore-scripts", "--foreground-scripts=false", "--json", "--pack-destination", dir];
+    const [archive] = JSON.parse(execFileSync(process.execPath, pack, { encoding: "utf8" }));
     const files = archive.files.map(({ path }) => path);
     const metadata = ["package.json", "README.md", "CHANGELOG.md", "LICENSE"];
     for (const path of ["dist/index.js", "dist/index.d.ts", ...metadata]) {
