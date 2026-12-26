@@ -38,7 +38,7 @@
         "url": "https://github.com/LabEG/ts-fetch/issues"
     },
     "lint-staged": {
-        "./(src|tests)/**/*.(ts|tsx|js|jsx)": [
+        "{src,tests}/**/*.{ts,tsx,js,jsx}": [
             "eslint --fix"
         ]
     },
@@ -50,6 +50,7 @@
         "test:package": "npm run build && node ./tests/test-package/check.js",
         "test:browser": "npm run build && node ./tests/test-package/check.js --browser",
         "test-watch": "node --watch --import ./register-typescript.js --test --test-reporter=spec --test-reporter-destination=stdout \"tests/**/*.spec.ts\"",
+        "precoverage": "node -e \"require('node:fs').mkdirSync('coverage', { recursive: true })\"",
         "coverage": "node --import ./register-typescript.js --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"tests/**/*.spec.ts\"",
         "build": "tsc --project tsconfig.build.json && node ./dist/index.js",
         "check": "npm run lint && npm run typecheck && npm test && npm run test:package",

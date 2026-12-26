@@ -104,17 +104,19 @@ chore: upgrade dependencies
 Before submitting your PR:
 
 ```bash
-# Run tests
-npm test
+# Run the local CI checks after npm ci
+npm run check
 
-# Run linter
-npm run lint
+# Optional browser checks with Playwright browsers installed
+npm run test:browser
 
 # Check for security vulnerabilities
 npm audit
 ```
 
-All tests must pass before your PR can be merged.
+`npm run lint` never edits files. Use `npm run lint:fix` for automatic fixes.
+`npm run check` runs lint, `npm run typecheck`, `npm test` and `npm run test:package`.
+The package check builds the library and verifies the installed archive. Use `npm run coverage` for LCOV.
 
 ## Review Process
 
